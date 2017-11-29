@@ -6,7 +6,8 @@ Miscellaneous:
 + …
 
 Unicode:
-+ …
++ Fix it so Line_Break property returns XX as the default value, instead of incorrectly returning BK
++ Fix it so Numeric_Type property doesn't return an empty string for codepoints with the Digit property value
 
 JIT:
 + …
