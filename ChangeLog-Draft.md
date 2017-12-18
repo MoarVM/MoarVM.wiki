@@ -11,7 +11,9 @@ Unicode:
 + Make Bidi_Mirrored_Glyph an enum instead of storing the full value of the value in the bitfield
 
 JIT:
-+ …
++ Lexical handler lookups no longer prevent a lot of inlines.
++ jit-bisect.pl now uses MVM_SPESH_LIMIT when trying to find pesky spesh bugs
++ Fixed issue with taking a pointer-pointer to a moving object
 
 Iter:
 + …
