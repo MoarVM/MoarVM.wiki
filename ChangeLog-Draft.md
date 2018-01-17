@@ -31,9 +31,3 @@ MVMROOT:
 
 Miscellaneous:
 + …
-
-Unicode:
-+ …
-
-Spesh:
-+ …
