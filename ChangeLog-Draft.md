@@ -2,9 +2,6 @@
 
 New in 2018.01
 
-Miscellaneous:
-+ …
-
 Unicode:
 + …
 
