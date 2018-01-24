@@ -28,6 +28,8 @@ Garbage Collection/Memory:
   + the static frame spesh body statistics buffer
   + the spesh plan type stats buffer
   + the spesh plan, when the static frame could not be added
+  + In MVM_unicode_name_to_property_value_code()
+
 
 
 MVMROOT:
