@@ -55,15 +55,15 @@ Miscellaneous:
 + Make it more clear where new ops are meant to go to in src/core/optlist
 
 Unsorted:
-47769a5a7 Fix typo
-571034087 remove strange segfault-inducing debug code
-8414888be Fix OSR of thread entry frame
-4541cf6f6 Fix crash in TTY flushing on WSL (Bash on Win10)
-954ea1a9e Fix a bunch of typos found by lintian
-b13ffb5d4 Fix typo
-3c1cea5cf On Windows (not using Visual Studio), print size_t with %Iu.
-cb4c1941a Do even less work in VMArray clearing
-09482f9bd Do less work in zeroing out VMArray
-736cfaa1e Zero out cut off elements when downsizing VMarray
-912f96783 Fix incorrect EOF detection on seek'ed handles
-25dda671d Fix leak when args bind error would unwind rather than return
++ 47769a5a7 Fix typo
++ 571034087 remove strange segfault-inducing debug code
++ 8414888be Fix OSR of thread entry frame
++ 4541cf6f6 Fix crash in TTY flushing on WSL (Bash on Win10)
++ 954ea1a9e Fix a bunch of typos found by lintian
++ b13ffb5d4 Fix typo
++ 3c1cea5cf On Windows (not using Visual Studio), print size_t with %Iu.
++ cb4c1941a Do even less work in VMArray clearing
++ 09482f9bd Do less work in zeroing out VMArray
++ 736cfaa1e Zero out cut off elements when downsizing VMarray
++ 912f96783 Fix incorrect EOF detection on seek'ed handles
++ 25dda671d Fix leak when args bind error would unwind rather than return
