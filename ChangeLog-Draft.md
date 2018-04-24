@@ -2,9 +2,6 @@
 
 New in 2018.04
 
-Miscellaneous:
-+ Fix loading bytecode on big endian systems
-
 Strings:
 + Speed up collapse_strands 4x by rewriting to target compiler auto vectorization
 + Vectorize turn_32bit_into_8bit_unchecked, 10% speedup for string_escape()
@@ -29,13 +26,13 @@ Garbage Collection/Memory:
 + Register sig_hash as an Instance root
 
 Math:
-+ Fix drift in Num->Str roundtrip; As a side effect effect div_In op is now 14x slower
++ Fix drift in Num->Str roundtrip; As a side effect effect div_In op becomes 14x slower
 + Use Grisu3 algorithm for stringifying Num's, makes Num stringification 2x faster
 + Fix handling of denormals in div_In op
 + Generalize mp_get_double()
 
 Profiler:
-+ getrusage allocates, so log that in the profile
++ Log getrusage in the profile
 
 Ops:
 + Add getsignals op, queries for valid signals
@@ -44,36 +41,25 @@ Libraries:
 + Patch libtommath to fix build on Solaris
 + Add libatomic_ops as a submodule instead of in-tree
 
-src/core:
+Misc:
 + Fix confused pointer offsetting in FSA_SIZE_DEBUG
++ Fix memory corruption when running with FSA_SIZE_DEBUG set
 + Correct lazy static lexical deserialization
 + Fix small integer return values of libffi callbacks
-+ Fix memory corruption when running with FSA_SIZE_DEBUG set
 + Fix bytecodedump to understand inlines
-+ Add missing include for Grisu3 dtoa function
 
 6Model:
 + Make tryfindmeth not throw in some cases it did
 + Add missing write barrier enforcement in CPPStruct, CStruct
 + Fix missing GC mark of deserializer contexts list
-+ Use FSA for all_scs list
++ Use Fixed Size Allocator for all_scs list
 + Rename sc_weakhash mutex for more clarity over what it covers
 + Fix segfault on concurrent array access while resizing
-
-Tooling/Build:
-+ Move libatomic_ops module to a different directory
-+ Tell user to delete folder if submodule dir already exists
-+ Don't build specify -D_FILE_OFFSET_BITS for dyncall   build/setup.pm
-+ Fix Solaris 32-bit build: don't build specify -D_FILE_OFFSET_BITS for dyncall
-+ Fix Configure.pl --asan flag on clang
-+ Add --show-autovect --show-autovect-failed flags to Configure.pl
-+ Use Configure.pl to generate vectorization defines on clang, so we get a warning
-  if vectorization fails for specific loops
 
 IO:
 + Mark thread blocked around getaddrinfo
 + Make getrusage op modify an existing array instead of allocating one in the op itself
-+ Convey the process ID of a started child ??
++ Convey the process ID of a started child
 + Guard against negative and zero signals in MVM_io_signal_handle
 + Populate valid_sigs flag set handler function if not set
 + Create bit-flag to indicate signals found on host
@@ -81,7 +67,6 @@ IO:
 Spesh:
 + Keep wvals if only dep needs changing
 + Fix fixing of wvals during inline
-+ Fix wrong pointer type
 + Fix negated spesh of known type
 + Add optimize_unbox
 + Switch order of insert
@@ -97,3 +82,14 @@ Debug Server
 + Cut module names out of filenames
 + Only suspend on actually must-suspend breakpoints
 + Add metadata for ReentrantMutex and Semaphore
+
+Tooling/Build:
++ Fix loading bytecode on big endian systems
++ Move libatomic_ops module to a different directory
++ Tell user to delete folder if submodule dir already exists
++ Don't build specify -D_FILE_OFFSET_BITS for dyncall   build/setup.pm
++ Fix Solaris 32-bit build: don't build specify -D_FILE_OFFSET_BITS for dyncall
++ Fix Configure.pl --asan flag on clang
++ Add --show-autovect --show-autovect-failed flags to Configure.pl
++ Use Configure.pl to generate vectorization defines on clang, so we get a warning
+  if vectorization fails for specific loops
