@@ -6,23 +6,16 @@ Miscellaneous:
 + …
 
 Strings:
-+ Vect. turn_32bit_into_8bit_unchecked, 10% speedup for string_escape
++ Speed up collapse_strands 4x by rewriting to target compiler auto vectorization
++ Vectorize turn_32bit_into_8bit_unchecked, 10% speedup for string_escape()
 + Vectorize string flip operation for flat strings, ~25% speedup
 + Fix scanning loop in string cmp ASAN errors
-+ Speed up string cmp another 2-3x when both strings are flat
-+ Speed up string cmp by 3-5x by using grapheme iterator
-+ Don't use graph iter struct directly. Get vect. working on GCC 6+7
-+ Speed up collapse_strands 4x by full rewrite targeting SIMD optims
-+ Use char* for pointer addition to please MSVC
-+ Speed up index 50% for flat haystack and diff type needle
-+ Use windows-932 instead of shiftjis for enc name
-+ Add shiftjis decode and decodestream support
-+ Fix windows1252/1 decodestream replacement with last pos repl.
-+ Implement ShiftJIS encode support
++ Speed up string cmp by 3-5x in the general case and by 6-10x if both strings are flat
++ Speed up string index by 1.5x for a flat haystack and a needle of a differing type
++ Add support for the windows-932 variant of the ShiftJIS encoding
++ Fix bug in windows-1252 and windows-1252 decodestream with replacement when a replacement occurs in the last position of the input stream
 
-Spesh:
-+ …
-
+JIT:
 + Inline simple cu string access into exprjit template
 + Rename ^spesh_slot to ^spesh_slot_addr and add ^spesh_slot_value
 + JIT expr templates for getstringfrom and getwvalfrom
@@ -34,17 +27,11 @@ Spesh:
 + JIT a few ops that ThreadPoolScheduler uses
 + Measure and report time spent on JIT compilation
 
-Tooling:
-+ …
-
-Unicode:
-+ …
-
 Garbage Collection/Memory:
 + Ensure memory blocks in the nursery are aligned where necessary
 + Global destruction shall suspend other thread
-+ Spot use of an item already put in a gen2 freelist    src/gc src/6model
-+ Register sig_hash as an Instance root src/gc
++ Spot use of an item already put in a gen2 freelist
++ Register sig_hash as an Instance root
 
 Math:
 + Fix drift in Num->Str roundtrip; As a side effect effect div_In op is now 14x slower
@@ -95,17 +82,17 @@ Tooling/Build:
   if vectorization fails for specific loops
 
 IO:
-+ Mark thread blocked around getaddrinfo        src/io
-+ Add parens to a #define to silence compiler warnings  src/io
++ Mark thread blocked around getaddrinfo
++ Add parens to a #define to silence compiler warnings
 + Make getrusage op modify an existing array
-+ Convey the process ID of a started child      src/io
-+ Sig shifting macro; Protect against subtle errors     src/io
-+ Guard against negative and zero signals       src/io
-+ Fix Win build; num SIG_WANTED elems explicit  src/io
-+ Fix initial declarations in loop; Not in C89  src/io
-+ Populate valid_sigs flag set handler fn if not set    src/io
-+ Create bit-flag to indicate signals found on host     src/io src/core
-+ Create getsignals op to query for valid sigs  src/io src/core
++ Convey the process ID of a started child
++ Sig shifting macro; Protect against subtle errors
++ Guard against negative and zero signals
++ Fix Win build; num SIG_WANTED elems explicit
++ Fix initial declarations in loop; Not in C89
++ Populate valid_sigs flag set handler fn if not set
++ Create bit-flag to indicate signals found on host
++ Create getsignals op to query for valid sigs
 
 Spesh:
 + Gree copied spesh_slots in one missing place
@@ -130,6 +117,6 @@ Spesh:
 + Insert null-out-instructions before prof_enter
 
 Debug Server
-+ debugserver: cut module names out of filenames
++ Cut module names out of filenames
 + Only suspend on actually must-suspend breakpoints
 + Metadata for ReentrantMutex and Semaphore
