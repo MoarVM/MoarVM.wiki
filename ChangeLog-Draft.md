@@ -3,7 +3,7 @@
 New in 2018.04
 
 Miscellaneous:
-+ …
++ Fix loading bytecode on big endian systems
 
 Strings:
 + Speed up collapse_strands 4x by rewriting to target compiler auto vectorization
@@ -49,8 +49,6 @@ src/core:
 + Correct lazy static lexical deserialization
 + Fix small integer return values of libffi callbacks
 + Fix memory corruption when running with FSA_SIZE_DEBUG set
-+ Fix loading bytecode on big endian systems
-+ Add missing MVMROOTing of a frame
 + Fix bytecodedump to understand inlines
 + Add missing include for Grisu3 dtoa function
 
@@ -66,7 +64,6 @@ Tooling/Build:
 + Move libatomic_ops module to a different directory
 + Tell user to delete folder if submodule dir already exists
 + Don't build specify -D_FILE_OFFSET_BITS for dyncall   build/setup.pm
-+ Fix Solaris build by fixing a compilation error in libtommath
 + Fix Solaris 32-bit build: don't build specify -D_FILE_OFFSET_BITS for dyncall
 + Fix Configure.pl --asan flag on clang
 + Add --show-autovect --show-autovect-failed flags to Configure.pl
@@ -75,13 +72,10 @@ Tooling/Build:
 
 IO:
 + Mark thread blocked around getaddrinfo
-+ Add parens to a #define to silence compiler warnings
-+ Make getrusage op modify an existing array
-+ Convey the process ID of a started child
-+ Sig shifting macro; Protect against subtle errors
-+ Guard against negative and zero signals
-+ Fix Win build; num SIG_WANTED elems explicit
-+ Populate valid_sigs flag set handler fn if not set
++ Make getrusage op modify an existing array instead of allocating one in the op itself
++ Convey the process ID of a started child ??
++ Guard against negative and zero signals in MVM_io_signal_handle
++ Populate valid_sigs flag set handler function if not set
 + Create bit-flag to indicate signals found on host
 
 Spesh:
@@ -102,4 +96,4 @@ Spesh:
 Debug Server
 + Cut module names out of filenames
 + Only suspend on actually must-suspend breakpoints
-+ Metadata for ReentrantMutex and Semaphore
++ Add metadata for ReentrantMutex and Semaphore
