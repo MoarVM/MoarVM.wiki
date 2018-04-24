@@ -33,7 +33,10 @@ Unicode:
 + …
 
 Garbage Collection/Memory:
-+ …
++ Ensure memory blocks in the nursery are aligned where necessary       src/gc
++ global destruction shall suspend other threads        src/gc
++ Spot use of an item already put in a gen2 freelist    src/gc src/6model
++ Register sig_hash as an Instance root src/gc
 
 docs:
 + Add Appveyor badge    README.markdown
@@ -49,7 +52,7 @@ Math:
 + Mod post-Grisu3 Num renderer…
 + Stringify Num using Grisu3 algo
 
-src/profiler:
+Profiler:
 + getrusage allocates, so log that in the profile.      src/profiler
 
 Ops:
@@ -77,19 +80,19 @@ src/core:
 Other:
 + Use tabs for Makefile and Makefile.in in .editorconfig        .editorconfig
 
-src/jit:
-+ inline simple cu string access into exprjit template  src/jit
+JIT:
++ Inline simple cu string access into exprjit template  src/jit
 + Rename ^spesh_slot to ^spesh_slot_addr and add ^spesh_slot_value      src/jit
 + JIT expr templates for getstringfrom and getwvalfrom  src/jit
 + Revert "add an exprjit for sp_getwvalfrom"    src/jit
-+ add an exprjit for sp_getwvalfrom     src/jit
-+ throw out problematic impl of floor_n in jit  src/jit
-+ jit floor_n   src/jit
-+ jit continuationinvoke        src/jit src/core
-+ jit ctx (to benefit Promise.start)    src/jit
-+ jit a few ops that ThreadPoolScheduler uses   src/jit src/6model
++ Add an exprjit for sp_getwvalfrom     src/jit
++ Throw out problematic impl of floor_n in jit  src/jit
++ JIT floor_n, continuationinvoke
++ JIT ctx (to benefit Promise.start)
++ JIT a few ops that ThreadPoolScheduler uses   src/jit src/6model
++ Measure and report time spent on JIT compilation
 
-src/6model:
+6Model:
 + Make tryfindmeth not throw in some cases it did       src/6model
 + Add missing write barrier enforcement in CPPStruct    src/6model
 + Missing write barrier enforcement in CStruct  src/6model
@@ -111,7 +114,7 @@ Tooling/Build:
 + Have UCD-Download also download Shift-JIS code index  tools/UCD-download.p6
 + Use Configure.pl to generate vectorization defines
 
-src/io:
+IO:
 + Mark thread blocked around getaddrinfo        src/io
 + Add parens to a #define to silence compiler warnings  src/io
 + make getrusage op modify an existing array    src/io src/jit src/spesh lib/MAST src/core src/profiler
@@ -124,8 +127,7 @@ src/io:
 + Create bit-flag to indicate signals found on host     src/io src/core
 + Create getsignals op to query for valid sigs  src/io src/core
 
-src/spesh:
-+ [JIT] Measure and report time spent on JIT compilation        src/spesh
+Spesh:
 + free copied spesh_slots in one missing place  src/spesh
 + keep wvals if only dep needs changing src/spesh
 + we can re-use these spesh slots.      src/spesh
@@ -147,13 +149,7 @@ src/spesh:
 + Fix optimization of zombie conditional causing segfault       src/spesh
 + insert null-out-instructions before prof_enter        src/spesh
 
-src/debug:
+Debug Server
 + debugserver: cut module names out of filenames        src/debug
 + only suspend on actually must-suspend breakpoints     src/debug
 + metadata for ReentrantMutex and Semaphore     src/debug
-
-src/gc:
-+ Ensure memory blocks in the nursery are aligned where necessary       src/gc
-+ global destruction shall suspend other threads        src/gc
-+ Spot use of an item already put in a gen2 freelist    src/gc src/6model
-+ Register sig_hash as an Instance root src/gc
