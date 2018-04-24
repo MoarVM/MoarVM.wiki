@@ -29,7 +29,7 @@ JIT:
 
 Garbage Collection/Memory:
 + Ensure memory blocks in the nursery are aligned where necessary
-+ Global destruction shall suspend other thread
++ Suspend other threads during global destruction
 + Spot use of an item already put in a gen2 freelist
 + Register sig_hash as an Instance root
 
