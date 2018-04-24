@@ -18,11 +18,7 @@ JIT:
 + Inline simple cu string access into exprjit template
 + Rename ^spesh_slot to ^spesh_slot_addr and add ^spesh_slot_value
 + JIT expr templates for getstringfrom and getwvalfrom
-+ Revert "add an exprjit for sp_getwvalfrom"
-+ Add an exprjit for sp_getwvalfrom
-+ Throw out problematic impl of floor_n in jit
-+ JIT floor_n, continuationinvoke
-+ JIT ctx (to benefit Promise.start)
++ JIT floor_n, continuationinvoke, ctx
 + JIT a few ops that ThreadPoolScheduler uses
 + Measure and report time spent on JIT compilation
 
@@ -42,31 +38,28 @@ Profiler:
 + getrusage allocates, so log that in the profile
 
 Ops:
-+ Add getsignals op, queries for valid sigs
++ Add getsignals op, queries for valid signals
 
 Libraries:
 + Patch libtommath to fix build on Solaris
 + Add libatomic_ops as a submodule instead of in-tree
 
 src/core:
-+ Fix confused pointer offsetting from FSA DEBUG
++ Fix confused pointer offsetting in FSA_SIZE_DEBUG
 + Correct lazy static lexical deserialization
-+ fix wrong int size for string register in getstringfrom
 + Fix small integer return values of libffi callbacks
 + Fix memory corruption when running with FSA_SIZE_DEBUG set
 + Fix loading bytecode on big endian systems
 + Add missing MVMROOTing of a frame
 + Fix bytecodedump to understand inlines
 + Add missing include for Grisu3 dtoa function
-+ Modify as suggested in code-review: jnthn++
 
 6Model:
 + Make tryfindmeth not throw in some cases it did
-+ Add missing write barrier enforcement in CPPStruct
-+ Missing write barrier enforcement in CStruct
++ Add missing write barrier enforcement in CPPStruct, CStruct
 + Fix missing GC mark of deserializer contexts list
 + Use FSA for all_scs list
-+ Rename mutex for more clarity over what it covers
++ Rename sc_weakhash mutex for more clarity over what it covers
 + Fix segfault on concurrent array access while resizing
 
 Tooling/Build:
@@ -88,27 +81,19 @@ IO:
 + Sig shifting macro; Protect against subtle errors
 + Guard against negative and zero signals
 + Fix Win build; num SIG_WANTED elems explicit
-+ Fix initial declarations in loop; Not in C89
 + Populate valid_sigs flag set handler fn if not set
 + Create bit-flag to indicate signals found on host
-+ Create getsignals op to query for valid sigs
 
 Spesh:
-+ Free copied spesh_slots in one missing place
 + Keep wvals if only dep needs changing
-+ We can re-use these spesh slots.
-+ Get rid of spesh retry mechanism
 + Fix fixing of wvals during inline
-+ Remove wval-deserialization-retry mechanism for now
 + Fix wrong pointer type
-+ Init a field we access right away
 + Fix negated spesh of known type
 + Add optimize_unbox
 + Switch order of insert
 + Unbreak rakudo by not optimizing isconcrete in istrue
 + Optimize known values for istrue
 + Remove object boolification from optimize_iffy
-+ Spesh worker: when wval fix fails, retry a few times
 + Discover type of getrusage in spesh
 + Fix "'optimize_iffy' : not all control paths return a value"
 + Fix optimization of zombie conditional causing segfault
