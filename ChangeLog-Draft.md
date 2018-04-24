@@ -41,35 +41,25 @@ Unicode:
 + …
 
 Garbage Collection/Memory:
-+ Ensure memory blocks in the nursery are aligned where necessary       src/gc
-+ Global destruction shall suspend other threads        src/gc
++ Ensure memory blocks in the nursery are aligned where necessary
++ Global destruction shall suspend other thread
 + Spot use of an item already put in a gen2 freelist    src/gc src/6model
 + Register sig_hash as an Instance root src/gc
 
-docs:
-+ Add Appveyor badge    README.markdown
-+ Fix a minor typo in an old ChangeLog entry
-+ Fix missing `:` in ChangeLog, causing website not to generate right
-
 Math:
-+ Fix drift in Num->Str roundtrip; Make nqp::div_In 14x slower
-+ Tweak naming of double mantissa size define
-+ Fix handling of denormals in nqp::div_In
-+ More post-Grisu3 Num renderer polishing
++ Fix drift in Num->Str roundtrip; As a side effect effect div_In op is now 14x slower
++ Use Grisu3 algorithm for stringifying Num's, makes Num stringification 2x faster
++ Fix handling of denormals in div_In op
 + Generalize mp_get_double()
-+ Mod post-Grisu3 Num renderer…
-+ Stringify Num using Grisu3 algo
 
 Profiler:
 + getrusage allocates, so log that in the profile
 
 Ops:
-+ Re-run update_ops for new getsignals op mapping       lib/MAST src/core
-+ Revert "Map getsignals op via update_ops"     lib/MAST src/core
-+ Map getsignals op via update_ops      lib/MAST src/core
++ Add getsignals op, queries for valid sigs
 
 Libraries:
-+ Bump libtommath with fix for building on Solaris
++ Patch libtommath to fix build on Solaris
 + Add libatomic_ops as a submodule instead of in-tree
 
 src/core:
@@ -77,9 +67,8 @@ src/core:
 + Correct lazy static lexical deserialization
 + fix wrong int size for string register in getstringfrom
 + Fix small integer return values of libffi callbacks
-+ Fix memory corruption when running with FSA_SIZE_DEBUG set    src/core
-+ Fix loading bytecode on big endian systems    src/core
-+ Simplify rooting by using MVMROOT2    src/core
++ Fix memory corruption when running with FSA_SIZE_DEBUG set
++ Fix loading bytecode on big endian systems
 + Add missing MVMROOTing of a frame
 + Fix bytecodedump to understand inlines
 + Add missing include for Grisu3 dtoa function
