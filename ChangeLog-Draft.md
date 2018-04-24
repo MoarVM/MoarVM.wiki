@@ -9,7 +9,6 @@ Strings:
 + Speed up collapse_strands 4x by rewriting to target compiler auto vectorization
 + Vectorize turn_32bit_into_8bit_unchecked, 10% speedup for string_escape()
 + Vectorize string flip operation for flat strings, ~25% speedup
-+ Fix scanning loop in string cmp ASAN errors
 + Speed up string cmp by 3-5x in the general case and by 6-10x if both strings are flat
 + Speed up string index by 1.5x for a flat haystack and a needle of a differing type
 + Add support for the windows-932 variant of the ShiftJIS encoding
