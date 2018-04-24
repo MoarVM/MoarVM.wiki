@@ -106,8 +106,7 @@ Spesh:
 + Fix negated spesh of known type
 + Add optimize_unbox
 + Switch order of insert
-+ unbreak rakudo by not optimizing isconcrete in istrue
-+ optimize more cases of istrue known type
++ Unbreak rakudo by not optimizing isconcrete in istrue
 + Optimize known values for istrue
 + Remove object boolification from optimize_iffy
 + Spesh worker: when wval fix fails, retry a few times
