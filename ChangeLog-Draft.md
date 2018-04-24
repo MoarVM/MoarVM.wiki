@@ -94,7 +94,7 @@ IO:
 + Create getsignals op to query for valid sigs
 
 Spesh:
-+ Gree copied spesh_slots in one missing place
++ Free copied spesh_slots in one missing place
 + Keep wvals if only dep needs changing
 + We can re-use these spesh slots.
 + Get rid of spesh retry mechanism
