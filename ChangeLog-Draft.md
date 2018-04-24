@@ -6,7 +6,19 @@ Miscellaneous:
 + …
 
 Strings:
-+ …
++ Vect. turn_32bit_into_8bit_unchecked, 10% speedup for string_escape
++ Vectorize string flip operation for flat strings, ~25% speedup
++ Fix scanning loop in string cmp ASAN errors
++ Speed up string cmp another 2-3x when both strings are flat
++ Speed up string cmp by 3-5x by using grapheme iterator
++ Don't use graph iter struct directly. Get vect. working on GCC 6+7
++ Speed up collapse_strands 4x by full rewrite targeting SIMD optims
++ Use char* for pointer addition to please MSVC
++ Speed up index 50% for flat haystack and diff type needle
++ Use windows-932 instead of shiftjis for enc name
++ Add shiftjis decode and decodestream support
++ Fix windows1252/1 decodestream replacement with last pos repl.
++ Implement ShiftJIS encode support
 
 Spesh:
 + …
@@ -25,41 +37,17 @@ Garbage Collection/Memory:
 
 docs:
 + Add Appveyor badge    README.markdown
-+ Fix a minor typo in an old ChangeLog entry    docs/ChangeLog
-+ Fix missing `:` in ChangeLog, causing website not to generate right   docs/ChangeLog
++ Fix a minor typo in an old ChangeLog entry
++ Fix missing `:` in ChangeLog, causing website not to generate right
 
-src/math:
-+ Share INFINITY def between files that use it  src/math
-+ Define INFINITY for MVC       src/math
-+ Use proper INFINITY constant  src/math
-+ Fix drift in Num->Str roundtrip; Make nqp::div_In 14x slower  src/math
-+ Tweak naming of double mantissa size define   src/math
-+ Fix handling of denormals in nqp::div_In      src/math
-+ More post-Grisu3 Num renderer polishing       src/math
-+ Generalize mp_get_double()    src/math
-+ Mod post-Grisu3 Num renderer… src/math
-+ Stringify Num using Grisu3 algo       src/math src/core build/Makefile.in
-
-src/strings:
-+ Use an array instead of a big switch for ShiftJIS decoding    src/strings tools/lib tools/generate_encoding_codetables.p6 build/Makefile.in
-+ Vect. turn_32bit_into_8bit_unchecked, 10% speedup for string_escape   src/strings
-+ Vectorize string flip operation for flat strings, ~25% speedup        src/strings
-+ Fix scanning loop in string cmp ASAN errors   src/strings
-+ Speed up string cmp another 2-3x when both strings are flat   src/strings
-+ Speed up string cmp by 3-5x by using grapheme iterator        src/strings
-+ Use Configure.pl to generate vectorization defines    src/strings build/config.h.in Configure.pl build/setup.pm
-+ Don't use graph iter struct directly. Get vect. working on GCC 6+7    src/strings build/config.h.in
-+ Speed up collapse_strands 4x by full rewrite targeting SIMD optims    src/strings
-+ Use char* for pointer addition to please MSVC src/strings
-+ Speed up index 50% for flat haystack and diff type needle     src/strings
-+ Fix compiler warning by explicitly casting to MVMuint8*       src/strings
-+ Use windows-932 instead of shiftjis for enc name      src/strings
-+ Make sure to throw in shiftjis decode if byte after lead      src/strings
-+ Ensure a failed JIS result is distinct from 0 src/strings tools/generate_encoding_codetables.p6
-+ Add shiftjis decode and decodestream support  src/strings tools/generate_encoding_codetables.p6
-+ Fix windows1252/1 decodestream replacement with last pos repl.        src/strings
-+ Fix buffer overflow in shiftjis encode        src/strings
-+ Implement ShiftJIS encode support     src/strings build/Makefile.in src/moar.h
+Math:
++ Fix drift in Num->Str roundtrip; Make nqp::div_In 14x slower
++ Tweak naming of double mantissa size define
++ Fix handling of denormals in nqp::div_In
++ More post-Grisu3 Num renderer polishing
++ Generalize mp_get_double()
++ Mod post-Grisu3 Num renderer…
++ Stringify Num using Grisu3 algo
 
 src/profiler:
 + getrusage allocates, so log that in the profile.      src/profiler
@@ -121,6 +109,7 @@ Tooling/Build:
 + Make sure shiftjis_codeindex.h is added to Makefile.in        build/Makefile.in
 + Update generate_encoding_codetables.p6 to gen shiftjis switch tools/generate_encoding_codetables.p6
 + Have UCD-Download also download Shift-JIS code index  tools/UCD-download.p6
++ Use Configure.pl to generate vectorization defines
 
 src/io:
 + Mark thread blocked around getaddrinfo        src/io
