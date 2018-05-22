@@ -79,8 +79,12 @@ Strings:
 + Use all uppercase for Hangul Syllable names
 + Fix CJK Unified Ideograph and other derived Unicode names to match Unicode spec
 + Add a new MVMhashv type for representing the hash value
-+ Implement memmem_two_uint32(), up to 45% faster index of short 32bitstr
++ Implement memmem_two_uint32(), up to 45% faster index of short (2-3 grapheme) needles in a flat 32 bit haystack
 + Implement an optimized memmem for 32 bit string search 4-15x faster for flat 32 bit haystacks
+
+src/core:
++ Correct op name in exception message for ctxcallerskipthunks
++ Remove explicit temp rooting in 'slice' interp op
 
 Tooling/Build:
 + Add `update-changelog.p6` tool for faster categorization of commits into the ChangeLog
@@ -88,10 +92,6 @@ Tooling/Build:
   cannot be substituted for the generic version of the library
 + Make jit-comparify break on 'ret'
 + Ensure `make realclean` cleans 3rdparty/cmp
-+ [jit-bisect.pl] spesh bisect is 1-based
++ Fix off by one issue in jit-bisect.pl
 + Fix Makefile indentation
 + Report time spent on JIT in spesh-time.p6 tool
-
-src/core:
-+ Correct op name in exception message
-+ Remove explicit temp rooting in 'slice' interp op
