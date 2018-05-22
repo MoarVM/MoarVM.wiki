@@ -3,11 +3,9 @@
 New in 2018.05
 
 6model:
-+ Update outdated comment on slice behavior
 + Fix warning about missing cast
 + Improve debug helper for p6opaque dumping
-+ Modify slice op's usage of negative values
-+ Serialize hashes sorted for more reproducible builds
++ Sort hashes before serialization for more reproducible builds
 + Add CPPStruct/CUnion-reprs where it was forgotten
 + Implement one dimensional inlined shaped CArrays
 + Fix missing bounds check in NFA results push
@@ -56,14 +54,14 @@ Profiler:
 + Store the size we malloc and use it with strncpy
 + Fix off-by-one in profile's GC dumping
 + Insert prof_allocated in the exact right place
-+ Commit a missing break statement
++ Add missing break statement
 + Fix optional parameter allocations
 
 Spesh:
 + Add bytecode size to inline log
 + Fix format string parameters
 + Put sizes of spesh graphs into the spesh log
-+ Don't leek CUUID/name
++ Don't leak CUUID/name
 + Log graph of inlinee prior to inlining
 + Wrap debug printing
 + Set type facts on a resolved method
