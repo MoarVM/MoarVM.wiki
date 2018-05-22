@@ -70,29 +70,26 @@ Spesh:
 Strings:
 + Randomly seed a hash secret to mitigate ease of DOS attack. For more
   information see https://cry.nu/perl6/secure-hashing-for-moarvm
-+ Make sure cached_hash_code is never 0 to prevent hashing needlessly
-+ In string index avoid checking for concreteness multiple times
++ Check hash value before str eq in hash buckets. 15% faster hash lookups and insertion
++ Make sure hashing function never returns 0 to prevent cached_hash_code from being regenerated each time in those cases
++ In string index, avoid checking for concreteness multiple times
 + Make sure `getstrfromname` will resolve generated names
 + Use `<private-use-XXXX>` and `<surrogate-XXXX>` for as Unicode names for private
   use and surrogates as recommended by Unicode
 + Use all uppercase for Hangul Syllable names
-+ Fix issues with previous commit overzealously removing brackets
 + Fix CJK Unified Ideograph and other derived Unicode names to match Unicode spec
 + Add a new MVMhashv type for representing the hash value
-+ Check hash value before str eq in hash buckets. 15% faster hash lookups and insertion
 + Implement memmem_two_uint32(), up to 45% faster index of short 32bitstr
-+ Implement a optimized memmem 32 bit search 4-15x faster
++ Implement an optimized memmem for 32 bit string search 4-15x faster for flat 32 bit haystacks
 
 Tooling/Build:
-+ Add `update-changelog.p6` tool
++ Add `update-changelog.p6` tool for faster categorization of commits into the ChangeLog
 + Move uthash.h from 3rdparty to src/strings since it is heavily modified and
   cannot be substituted for the generic version of the library
 + Make jit-comparify break on 'ret'
-+ Unbreak jit-bisect.pl
 + Ensure `make realclean` cleans 3rdparty/cmp
 + [jit-bisect.pl] spesh bisect is 1-based
-+ More indentation fixes
-+ Fix makefile indentation
++ Fix Makefile indentation
 + Report time spent on JIT in spesh-time.p6 tool
 
 src/core:
