@@ -20,10 +20,10 @@ Debug Server:
 + Don't use %b in format string
 + Have to use FSA consistently for this field
 + Use official API for thread lock count
-+ Debugserver: allow unrecognized fields in messages
++ Allow unrecognized fields in messages
 + Throw out superfluous debugspam
 + Bump minor protocol version for new messagetype
-+ Debugserver: add a "handle equivalence class" command
++ Add a "handle equivalence class" command
 
 Documentation:
 + Add instructions to the release guide about gpg signing
@@ -70,12 +70,10 @@ Spesh:
 + Specialize isnull
 
 Strings:
-+ Randomly seed a hash secret to mitigate ease of DOS attack
-+ Make sure code and declarations are not mixed to make compilers happy
++ Randomly seed a hash secret to mitigate ease of DOS attack. For more
+  information see https://cry.nu/perl6/secure-hashing-for-moarvm
 + Make sure cached_hash_code is never 0 to prevent hashing needlessly
-+ Factor out the memmem wrapper for searching Grapheme32 blobs
-+ In str index avoid checking for concreteness multiple times
-+ Use strtol instead of strtoll since MSVC doesn't define strtoll
++ In string index avoid checking for concreteness multiple times
 + Make sure getstrfromname will resolve generated names
 + Use <private-use-XXXX> and <surrogate-XXXX> for as Unicode names for private
   use and surrogates as recommended by Unicode
