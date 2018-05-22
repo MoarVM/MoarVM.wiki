@@ -18,12 +18,12 @@ New in 2018.05
 
 Debug Server:
 + Don't use %b in format string
-+ Have to use FSA consistently for this field
++ Fix mixed usage of malloc and FSA
 + Use official API for thread lock count
 + Allow unrecognized fields in messages
 + Throw out superfluous debugspam
-+ Bump minor protocol version for new messagetype
 + Add a "handle equivalence class" command
++ Bump minor protocol version to 1.1 for new messagetype
 
 Documentation:
 + Add instructions to the release guide about gpg signing
