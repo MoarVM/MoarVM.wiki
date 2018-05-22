@@ -74,19 +74,19 @@ Strings:
   information see https://cry.nu/perl6/secure-hashing-for-moarvm
 + Make sure cached_hash_code is never 0 to prevent hashing needlessly
 + In string index avoid checking for concreteness multiple times
-+ Make sure getstrfromname will resolve generated names
-+ Use <private-use-XXXX> and <surrogate-XXXX> for as Unicode names for private
++ Make sure `getstrfromname` will resolve generated names
++ Use `<private-use-XXXX>` and `<surrogate-XXXX>` for as Unicode names for private
   use and surrogates as recommended by Unicode
 + Use all uppercase for Hangul Syllable names
 + Fix issues with previous commit overzealously removing brackets
 + Fix CJK Unified Ideograph and other derived Unicode names to match Unicode spec
 + Add a new MVMhashv type for representing the hash value
 + Check hash value before str eq in hash buckets. 15% faster hash lookups and insertion
-+ Implement memmem_two_uint32, up to 45% faster index of short 32bitstr
++ Implement memmem_two_uint32(), up to 45% faster index of short 32bitstr
 + Implement a optimized memmem 32 bit search 4-15x faster
 
 Tooling/Build:
-+ Add update-changelog.p6 tool
++ Add `update-changelog.p6` tool
 + Move uthash.h from 3rdparty to src/strings since it is heavily modified and
   cannot be substituted for the generic version of the library
 + Make jit-comparify break on 'ret'
