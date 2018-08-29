@@ -1,11 +1,5 @@
 - [f36d4df2] {6model} Fix Vim-o leading to wrong usage deletion | src/6model/reprs/P6opaque.c
-- [4fa8c855] {6model} Stub in new fields for lazy context traversal | src/6model/reprs/MVMContext.h
-- [940c02be] {6model} Move context creation to MVMContext.c | src/6model/reprs/MVMContext.c, src/6model/reprs/MVMContext.h, src/core/frame.c, src/core/frame.h, src/core/interp.c, src/debug/debugserver.c, src/jit/x64/emit.dasc
-- [df6271af] {6model} Update MVMContext at_key/exists_key to traverse | src/6model/reprs/MVMContext.c, src/core/frame.c, src/spesh/frame_walker.c, src/spesh/frame_walker.h
-- [b2c8d3ff] {6model} Update forceouterctx to traverse | src/6model/reprs/MVMContext.c, src/6model/reprs/MVMContext.h, src/core/interp.c, src/spesh/frame_walker.c, src/spesh/frame_walker.h
-- [2194358c] {6model} Die more politely in MVMContext clone | src/6model/reprs/MVMContext.c
-- [50262e3c] {6model} Update bind_key in MVMContext for traversal | src/6model/reprs/MVMContext.c
-- [3da1e5fb] {6model} Preserve enough data for accurate traversal | src/6model/reprs/MVMContext.c, src/core/frame.c, src/core/frame.h, src/spesh/frame_walker.c, src/spesh/frame_walker.h
+- [4fa8c855, 940c02be, df6271af, b2c8d3ff, 50262e3c, 3da1e5fb, aae518ba, 7314e231, 95d5ac4b, 45bb7016, 379bbaa0] {General} Refactor context traversal to better support inlining | src/6model/reprs/MVMContext.h, src/6model/reprs/MVMContext.c, src/6model/reprs/MVMContext.h, src/core/frame.c, src/core/frame.h, src/core/interp.c, src/debug/debugserver.c, src/jit/x64/emit.dasc, src/spesh/frame_walker.c, src/spesh/frame_walker.h, 
 - [30dd47c1] {6model} Expose a symbol for Windows sake | src/6model/reprs/MVMContext.h
 - [54dc849d] {6model} Add extra diagnostic output to multi cache panic | src/6model/reprs/MVMMultiCache.c
 - [403460ec] {6model} Correct error text to match the condition | src/6model/reprs/MVMMultiCache.c
@@ -14,11 +8,6 @@
 - [b8e9de82] {Core} Turn on used of logged stats for decont | src/core/oplist, src/core/ops.c
 - [e838ff93] {Core} Add a maycausedeopt annotation | src/core/interp.h, src/core/oplist, src/core/ops.c, tools/update_ops.p6
 - [1b1edfe5] {Core} Mark invoke_v as :logged | src/core/oplist, src/core/ops.c
-- [aae518ba] {Core} Update lexprimspec to do context traversal | src/6model/reprs/MVMContext.c, src/6model/reprs/MVMContext.h, src/core/frame.c, src/core/frame.h, src/core/interp.c, src/spesh/frame_walker.c, src/spesh/frame_walker.h
-- [7314e231] {Core} Redo dynamic variable lookup using frame walker | src/core/frame.c, src/spesh/frame_walker.c, src/spesh/frame_walker.h
-- [95d5ac4b] {Core} Update getlexreldyn for context traversal | src/6model/reprs/MVMContext.c, src/6model/reprs/MVMContext.h, src/core/frame.c, src/core/frame.h, src/core/interp.c
-- [45bb7016] {Core} Make getlexrelcaller traverse the MVMContext | src/6model/reprs/MVMContext.c, src/6model/reprs/MVMContext.h, src/core/frame.c, src/core/frame.h, src/core/interp.c
-- [379bbaa0] {Core} Switch to using MVMContext traversals | src/core/interp.c
 - [8d96c86c] {Core} Always preserve return value for exit handler | src/core/args.c, src/core/frame.c, src/core/frame.h, src/gc/roots.c
 - [1c8c2702] {Core} Missing GC rooting during contextual resolution | src/core/frame.c
 - [43c716c0] {Core} Ensure we never leak a real NULL to exit handler | src/core/frame.c
