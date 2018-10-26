@@ -1,6 +1,6 @@
 **⚠ Feel free to edit this page.**
 
-New in 2018.08
+New in 2018.10
 
 6model:
 + …
