@@ -3,61 +3,65 @@
 New in 2021.12:
 
 + Core:
-    + [fd571614e][9266e794d][7eca0ed3c][d83edbeac] Allocate frame work and,
-      when possible, environment registers on the callstack
-    + [1bd61725d] Negative numbers should not be prime
-    + [24392a32c] Fix segfaults when a frame has more than 8192 locals
-    + [9903a543d][fcddd1210][4d145b465][938098118] Some small optimizations for
-      frame allocation
-    + [a2a82f990] When NativeCall is libffi, copy `ffi_ret_type` and
-      `ffi_arg_types`
-    + [a3c17d0f5] When NativeCall is libffi, don't leak ffi_arg_types during GC
-    + [08d41d5e3] Avoid thread safety issues in intern lookups
-    + [ea5a86a1e] Fix threading issues caused by misalignment in --valgrind
-      builds
-    + [8aca849f9] Remove counter productive NULL checks in decont ops
-    + [68b8f429f][ed0c8ec06][4cdce310f][0a5b37a17] Dispatcher replace arg
-      syscall
-    + [05b346856][485ca825f][f58cf69f0][139f54aa7][feba1cd57][3f45b2346]
-      [8e197406f][776a1e3c6][4adf3a2ce][ce19abf2e][0f43204ec][2f423b201]
-      [b8e90bf8f][cb7deb4bb][843cf0f33][cd3b759b4][f2685cd92][9f22ccc23]
-      Migrate special return to callstack and simplify return handling
-    + [9d5bcfc5d] Mark nqp::radix as :pure
-    + [e3614b05c][8b33b49a5][1eb6bd4cd][58cb30a89][3f6ffa19c][3881e22e2]
-      [7dd493416][d44be4f25][2acd842aa][b0b0638ea][a9c3db5d0][7de494390]
-      [ece63176d][402679839][8aac4bf7b][d59562096][5b4773414][e403ec598]
-      [21f6f3238][87442f531][ee4049077][960d87dbb][1e0d70c42][2e2f66077]
-      [4fd9c73ad][cfcab8475][d843f4ab5][cd9541bed][9bbd50cd6][795d75ed4]
-      [785d3e033][e1b5e35d2][c451feded][359639702][45692bbc8] New disp
-      nativecall libffi
-    + [bd83921de] Properly extend int return values of native calls to 64 bits
-    + [0006714d0] Fix use of uninitialized memory in native callbacks with
-      libffi
-    + [2a124542e] Close socket on async error during an async connection
-    + [e7e0bdc00][469bf9133][6903c952d][c15c093d5] Fix various callstack region
-      record related failures
+    + Allocate frame work and, when possible, environment registers on the
+      callstack [fd571614][9266e794][7eca0ed3][d83edbea]
+    + Negative numbers should not be prime [1bd61725]
+    + Fix segfaults when a frame has more than 8192 locals [24392a32]
+    + Some small optimizations for frame allocation [9903a543][fcddd121]
+      [4d145b46][93809811]
+    + When NativeCall is libffi, copy `ffi_ret_type` and `ffi_arg_types`
+      [a2a82f99]
+    + When NativeCall is libffi, don't leak ffi_arg_types during GC [a3c17d0f]
+    + Avoid thread safety issues in intern lookups [08d41d5e]
+    + Fix threading issues caused by misalignment in --valgrind builds
+      [ea5a86a1]
+    + Remove counter productive NULL checks in decont ops [8aca849f]
+    + Dispatcher replace arg syscall [68b8f429][ed0c8ec0][4cdce310][0a5b37a1]
+    + Migrate special return to callstack and simplify return handling
+      [05b34685][485ca825][f58cf69f][139f54aa][feba1cd5][3f45b234][8e197406]
+      [776a1e3c][4adf3a2c][ce19abf2][0f43204e][2f423b20][b8e90bf8][cb7deb4b]
+      [843cf0f3][cd3b759b][f2685cd9][9f22ccc2]
+    + Mark nqp::radix as :pure [9d5bcfc5]
+    + New disp nativecall libffi [e3614b05][8b33b49a][1eb6bd4c][58cb30a8]
+      [3f6ffa19][3881e22e][7dd49341][d44be4f2][2acd842a][b0b0638e][a9c3db5d]
+      [7de49439][ece63176][40267983][8aac4bf7][d5956209][5b477341][e403ec59]
+      [21f6f323][87442f53][ee404907][960d87db][1e0d70c4][2e2f6607][4fd9c73a]
+      [cfcab847][d843f4ab][cd9541be][9bbd50cd][795d75ed][785d3e03][e1b5e35d]
+      [c451fede][35963970][45692bbc]
+    + Properly extend int return values of native calls to 64 bits [bd83921d]
+    + Fix use of uninitialized memory in native callbacks with libffi
+      [0006714d]
+    + Close socket on async error during an async connection [2a124542]
+    + Fix various callstack region record related failures [e7e0bdc0][469bf913]
+      [6903c952][c15c093d]
+    + Alloca the nativecall args that we can [5503065c]
+    + Deserialize empty hashes robustly [c1e8775f][2fa51c61][0a674c8c]
+    + Fix segfaults due to race condition when initializing native call sites
+      [207db4bb]
+    + Fix segfault with void native calls [fd6a4103][768228b3]
 
 + GC:
-    + [cd809ee47][0821570aa] Fix possible access to fromspace in
-      code_pair_configure_container_spec
-    + [81082e1c3] Fix possible access to fromspace after
-      MVM_capture_replace_arg
-    + [6fd623291] Fix possible access to fromspace in MVM_disp_program_run
+    + Fix possible access to fromspace in code_pair_configure_container_spec
+      [cd809ee4][0821570a]
+    + Fix possible access to fromspace after MVM_capture_replace_arg [81082e1c]
+    + Fix possible access to fromspace in MVM_disp_program_run [6fd62329]
+    + Fix possible access to fromspace in native calls [f4aa22ad]
+    + Fix possible access to fromspace when autoboxing return values [f0e4b08c]
 
 + JIT:
-    + [52c4a6d75] Improve the jit implementation of nqp::abs_i
-    + [ba03cb2e5] Use callp instead of call in jit of new(mixin)type
-    + [4c3f4cde4] Lego JIT of getcurhllsym
-    + [4c6755f47] Fix race conditions in JIT compiled dispatches
-    + [8a91bf8eb] Fix JITed return from nested runloops
+    + Improve the jit implementation of nqp::abs_i [52c4a6d7]
+    + Use callp instead of call in jit of new(mixin)type [ba03cb2e]
+    + Lego JIT of getcurhllsym [4c3f4cde]
+    + Fix race conditions in JIT compiled dispatches [4c6755f4]
+    + Fix JITed return from nested runloops [8a91bf8e]
 
 + Spesh:
-    + [14a8befd1] Eliminate hllbool/boot-boolify-boxed-int pairs in spesh
-    + [10e5344c3] show annotation for delayed temps in spesh log
-    + [44c88da7c] Fix invalid pred chain caused by
-      MVM_spesh_manipulate_split_BB_at
-    + [8a684b330] Fix out of bounds read of PHI facts in spesh
-    + [bb719a630] Fix uninitialized register after PEA and inlining
+    + Eliminate hllbool/boot-boolify-boxed-int pairs in spesh [14a8befd]
+    + show annotation for delayed temps in spesh log [10e5344c]
+    + Fix invalid pred chain caused by MVM_spesh_manipulate_split_BB_at
+      [44c88da7]
+    + Fix out of bounds read of PHI facts in spesh [8a684b33]
+    + Fix uninitialized register after PEA and inlining [bb719a63]
 
 + Strings:
-   + [9a37bb61d] Use alloca in MVM_string_memmem_grapheme32str...
+   + Use alloca in MVM_string_memmem_grapheme32str... [9a37bb61]
