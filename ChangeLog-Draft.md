@@ -13,6 +13,7 @@ Core:
 + Make rakudo available on the GNU Hurd [a9c0058d][0d584831][e96bab85]
 + Fix potential invalid free in nativecall [4bf970a9]
 + Add missing _u cases to disp program callsite code [b0723bcb]
++ Correctly allocate/free CStrs when using mimalloc [764fff9b]
 
 GC:
 + Root orig since MVM_frame_capturelex can allocate [df8d3bb9]
