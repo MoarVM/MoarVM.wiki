@@ -1,31 +1,22 @@
 **⚠ Feel free to edit this page.**
 
-New in 2022.03
+New in 2022.04
 
 Core:
-+ Update libuv to version 1.43.0 [cc54203e]
-+ Bump mimalloc to v2.0.5 [1b8b2e39]
-+ The result of a getenv() call should not be freed [a78776ea]
-+ Some nativeref optimizations and fixes [348f0927][fed7bb86][0f853f8f]
-  [28643799][f7891c8f][062fe30f]
-+ Fix all returned native integers getting treated as signed [bb2fb105]
-  [535ff68b][345ec7d3]
-+ Make rakudo available on the GNU Hurd [a9c0058d][0d584831][e96bab85]
-+ Fix potential invalid free in nativecall [4bf970a9]
-+ Add missing _u cases to disp program callsite code [b0723bcb]
-+ Correctly allocate/free CStrs when using mimalloc [764fff9b]
++ Update libuv to version 1.44.1 (#1689) [2eb83739]
++ Fix sign comparison warnings in coerce_su implementation [3d65db97]
++ Mimalloc should only release memory to the OS at exit if --full-cleanup was
+  used [c77e1623]
++ Turn on C11 atomics by default [a3476e28]
++ Add write_uint16_at method to MAST::Bytecode [9b9b4763]
++ Use stdatomic probe in using c11 atomics decision [d7dee3a2]
 
 GC:
-+ Root orig since MVM_frame_capturelex can allocate [df8d3bb9]
 
 JIT:
-+ Restore jitting of sp_getarg_[inso] [91006ae5]
-+ Jit even more *_u versions of ops [0ee1ca24]
++ JIT atposref_u + getattrref_u [b2a91e6c]
 
 Spesh:
-+ Fix frame walker finding wrong value after multi level inlining [059c013b]
-+ Fix spesh of named uint parameters [482e284f]
-+ Fix speshing of param_on_o [0b45dd48]
++ Fix mis-spesh of native calls [01e1d116][87040eaa][2319bba4]
 
 Strings:
-+ Add an MVM_nativecall_encode_string function [596b4215]
