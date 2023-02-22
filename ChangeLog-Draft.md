@@ -10,7 +10,7 @@ Core:
 + Update repo checking out script to also use 'main' [c9055873]
 + Add `--has-mimalloc` option to use system mimalloc [99479afe]
 + Update GitHub CI pipelines to track branch renames and OS deprecations
-  [d7721042] [e4336c71] [d1bc8ff8] [87183069] [165e8297] [8a80d3c6] [8ddf6702]
+  [d7721042][e4336c71][d1bc8ff8][87183069][165e8297][8a80d3c6][8ddf6702]
 + Work around "const_iX NYI" after getlexstatic_o with fallback resolver
   [34bae78d]
 
