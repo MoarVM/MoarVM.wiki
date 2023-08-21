@@ -1,11 +1,10 @@
 **⚠ Feel free to edit this page.**
 
-New in 2023.06
+New in 2023.08
 
 Core:
-+ Fix Windows build [278af767]
-+ Use JFS64 instead of TinyMT64 as our PRNG [1550dc7c][495d4f16]
-+ Add ops for unix domain sockets [3df20182]
++ Fix incompatible function pointer types with clang16 [871f7bca]
++ Update libuv to version 1.46 [75fe055c]
 
 Documentation:
 
