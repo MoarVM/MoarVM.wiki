@@ -1,10 +1,9 @@
 **⚠ Feel free to edit this page.**
 
-New in 2023.08
+New in 2023.09
 
 Core:
-+ Fix incompatible function pointer types with clang16 [871f7bca]
-+ Update libuv to version 1.46 [75fe055c]
++ Add stat repr and related syscalls [e149d3de]
 
 Documentation:
 
