@@ -1,9 +1,8 @@
 **⚠ Feel free to edit this page.**
 
-New in 2023.09
+New in 2023.10
 
 Core:
-+ Add stat repr and related syscalls [e149d3de]
 
 Documentation:
 
