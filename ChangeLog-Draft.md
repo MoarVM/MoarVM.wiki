@@ -1,11 +1,13 @@
 **⚠ Feel free to edit this page.**
 
-New in 2024.01
+New in 2024.02
 
 Core:
-+ Add a bunch of *_u stuff [f7753f07] [6c0271c1] [ec1649d5] [e1b2af27]
-  [eae59995] [594df3df] [274cb0f3] [06a7b2c9] [017e0429] [40d1ccd4] [86ed9a19]
-  [444feb52]
++ Fix uninitialized is_unsigned flag in P6num [a1a18e98]
++ Slightly optimize creating backtraces [6a9c523d]
++ Update libuv to version 1.48.0 [cc00279b]
++ Provide hint for why Rakudo tried to convert from Int to int, when it cannot.
+  [8320c9f4]
 
 Documentation:
 
