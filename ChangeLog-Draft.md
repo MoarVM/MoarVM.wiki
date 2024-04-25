@@ -1,9 +1,11 @@
 **⚠ Feel free to edit this page.**
 
-New in 2024.03
+New in 2024.04
 
 Core:
-+ Add a GitHub release build workflow (ubuntu, macos, windows) [2a60bd07]
++ Increase the size of the int-to-str cache to 65 [f2220d93]
++ Use atomic operations for on SerializationReader's working flag [d5dafa9b]
++ Fix memcmp call [47f518af]
 
 Documentation:
 
