@@ -1,17 +1,17 @@
 **⚠ Feel free to edit this page.**
 
-New in 2024.06
+New in 2024.07
 
 Core:
-+ Reapply "Don't lose return value with LEAVE phasers" [51ca012d]
-+ Allow serializing of uint64s (#1813) [1bf28177]
-+ Add missing __builtin_clz definition for MSVC [a7b6e3cf]
++ Fix returning from LEAVE to surrounding scope [2c866ae8]
++ Bump mimalloc to 2.1.7 [6d8a4c75]
 
 Documentation:
 
 GC:
 
 JIT:
++ Disable the expression jit by default
 
 Spesh:
 
