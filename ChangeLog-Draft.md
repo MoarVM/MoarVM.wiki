@@ -1,24 +1,23 @@
 **⚠ Feel free to edit this page.**
 
-New in 2024.08
+New in 2024.09
 
 Core:
-+ include sp_ and prof_ ops in tools/lib/MAST/Ops.pm [70756c46]
++ When -latomic is needed, don't lose the libs entry [6ed6986b]
++ Hand-Apply fix to minilua for CVE-2014-5461 [570db261]
++ Fix NAN/INFINITY definitions to work on Windows 11 SDK [b7750ec2]
++ We don't have to account for "start" in size calculation ... 
 
 Documentation:
 
 GC:
-+ fix check for root debug mode [39b9b88c]
-+ Add missing MVMROOT to spawn_setup [5e52422f]
++ A re-imagining of the MVMROOT macros [ac82e446]
 
 JIT:
 
 Spesh:
-+ freshen up graph_spesh.raku [17c62f12]
++ When guarding conc or type and type is known, guard just conc/type [abab265d]
 
 Strings:
-+ Store short strings inside string's body [143b5059]
-+ Iterate graphemes into in_situ_32 string if able [c7da7396]
-+ Fast path for concatenating two in_situ_8 strings [f1108304]
-+ Fast path for concatenating two one-grapheme strings [08ee6c8e]
-+ Add fast path for calculating hash of in_situ_strings
++ latin1.c and ascii.c can return str_consts.empty for 0-length string [2a0dc7f1]
++ Split string's "any" union field into "any" and "any_ptr" [f14712b6]
