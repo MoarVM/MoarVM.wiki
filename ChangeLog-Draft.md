@@ -10,7 +10,6 @@ Documentation:
 + Output a very visible notice when building with asan [d2c12b97]
 
 GC:
-+ vmeventsubscribe: don't crash in gc run [939e64dc]
 
 JIT:
 
