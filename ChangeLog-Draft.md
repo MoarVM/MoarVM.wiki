@@ -1,23 +1,20 @@
 **⚠ Feel free to edit this page.**
 
-New in 2024.09
+New in 2024.10
 
 Core:
-+ When -latomic is needed, don't lose the libs entry [6ed6986b]
-+ Hand-Apply fix to minilua for CVE-2014-5461 [570db261]
-+ Fix NAN/INFINITY definitions to work on Windows 11 SDK [b7750ec2]
-+ We don't have to account for "start" in size calculation ... 
++ Update libuv to version 1.49.0 [3ac5fa66]
++ Give containers explicit uint store funcs [1b4f6d91][c331b005]
 
 Documentation:
++ Output a very visible notice when building with asan [d2c12b97]
 
 GC:
-+ A re-imagining of the MVMROOT macros [ac82e446]
++ vmeventsubscribe: don't crash in gc run [939e64dc]
 
 JIT:
 
 Spesh:
-+ When guarding conc or type and type is known, guard just conc/type [abab265d]
++ Add debug helper to dump locals vars [6f925f25][b2844989][824436eb]
 
 Strings:
-+ latin1.c and ascii.c can return str_consts.empty for 0-length string [2a0dc7f1]
-+ Split string's "any" union field into "any" and "any_ptr" [f14712b6]
