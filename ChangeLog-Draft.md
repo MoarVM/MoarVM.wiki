@@ -1,5 +1,3 @@
-**⚠ Feel free to edit this page.**
-
 New in 2024.12
 
 Core:
@@ -21,8 +19,10 @@ Core:
   [efd9632a][db9984b0][cf3a8945][fb6e5231][704065a9][7f7757e9]
 + Fix a compile warning on cl / Windows [e851fcff]
 + Difference fast path when comparing 8-bit strings [aff9c1c9]
++ add "is-debugserver-running" syscall [32a8500a]
 
 Documentation:
++ Update release guide to align with current practice. [fd9da869]
 
 GC:
 + vmeventsubscribe: don't crash in gc run [939e64dc]
