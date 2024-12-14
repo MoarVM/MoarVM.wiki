@@ -20,6 +20,7 @@ Core:
 + Fix a compile warning on cl / Windows [e851fcff]
 + Difference fast path when comparing 8-bit strings [aff9c1c9]
 + add "is-debugserver-running" syscall [32a8500a]
++ debugserver: prevent GC oops when stepping past a gc run [f6d81f99]
 
 Documentation:
 + Update release guide to align with current practice. [fd9da869]
