@@ -1,8 +1,8 @@
-New in 2025.08
+New in 2026.01
 
 Core:
-+ Implement return prioritization [57093187]
-+ Fix MVM_platform_lseek() on win32 [8233d287]
++ Fix building MoarVM with a system provided libuv [52a918c8]
++ Always align region allocator allocations to multiples of 8 [1aa273fd]
 
 Documentation:
 
@@ -11,6 +11,7 @@ GC:
 JIT:
 
 Spesh:
++ Fewer unneeded prof allocated calls [5eb2ccf3]
 
 Strings:
 
