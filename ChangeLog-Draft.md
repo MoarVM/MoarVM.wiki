@@ -1,8 +1,10 @@
-New in 2026.01
+New in 2026.02
 
 Core:
-+ Fix building MoarVM with a system provided libuv [52a918c8]
-+ Always align region allocator allocations to multiples of 8 [1aa273fd]
++ Use GCD implementation from Daniel Lemire [c80b587c]
++ MSVC doesn't have __builtin_ctz... [b509f046]
++ Fix a harmless CAS misusage [a4bac8e2]
++ A gc vs debugserver fix [42cb3592]
 
 Documentation:
 
@@ -11,7 +13,6 @@ GC:
 JIT:
 
 Spesh:
-+ Fewer unneeded prof allocated calls [5eb2ccf3]
 
 Strings:
 
